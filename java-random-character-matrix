@@ -1,0 +1,73 @@
+import java.util.Arrays;
+
+public class MatrizChar {
+
+    public static void main(String[] args) {
+
+        // Validar argumentos
+        if (args.length < 2) {
+            System.out.println("Error: Debes ingresar dos argumentos (m y n).");
+            System.out.println("Ejemplo: java MatrizChar 4 5");
+            return;
+        }
+
+        int m = Integer.parseInt(args[0]);
+        int n = Integer.parseInt(args[1]);
+
+        // Crear matriz original
+        char[][] matriz = new char[m][n];
+
+        // Llenar matriz con *
+        for (int i = 0; i < m; i++) {
+            Arrays.fill(matriz[i], '*');
+        }
+
+        // Crear copia de la matriz
+        char[][] matrizCopia = new char[m][n];
+
+        for (int i = 0; i < m; i++) {
+            System.arraycopy(matriz[i], 0, matrizCopia[i], 0, n);
+        }
+
+        // Llenar copia con caracteres aleatorios
+        llenarAleatorio(matrizCopia);
+
+        // Mostrar resultados
+        System.out.println("\n---- MATRIZ ORIGINAL ----");
+        imprimirMatriz(matriz);
+
+        System.out.println("\n---- MATRIZ COPIA CON CARACTERES ALEATORIOS ----");
+        imprimirMatriz(matrizCopia);
+    }
+
+    // Método para llenar con letras aleatorias
+    public static void llenarAleatorio(char[][] matriz) {
+
+        for (int i = 0; i < matriz.length; i++) {
+
+            for (int j = 0; j < matriz[i].length; j++) {
+
+                boolean mayuscula = Math.random() < 0.5;
+
+                if (mayuscula) {
+                    matriz[i][j] = (char) ('A' + (int)(Math.random() * 26));
+                } else {
+                    matriz[i][j] = (char) ('a' + (int)(Math.random() * 26));
+                }
+            }
+        }
+    }
+
+    // Método para imprimir matriz
+    public static void imprimirMatriz(char[][] matriz) {
+
+        for (char[] fila : matriz) {
+
+            for (char c : fila) {
+                System.out.print(c + " ");
+            }
+
+            System.out.println();
+        }
+    }
+}
